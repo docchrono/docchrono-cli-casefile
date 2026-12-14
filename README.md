@@ -6,7 +6,12 @@
 
 A copy-pasteable command-line example for turning fictional vendor records into a saved chronology and evidence graph—without writing an application first.
 
-It uses the production [`docchrono==0.1.0`](https://pypi.org/project/docchrono/0.1.0/) release and synthetic TXT, Markdown, and email data.
+The TXT, Markdown and email records are synthetic.
+
+> **Version scope** — This example pins DocChrono 0.1.0, an alpha release.
+> The [reviewed contract walkthrough](https://github.com/docchrono/docchrono/tree/812a11a1af706e93a26dce20275fe2f4ee8f7107/examples/contract-review)
+> uses a [separate development checkout](https://github.com/docchrono/docchrono/pull/9).
+> [Browse the examples](https://github.com/docchrono#examples).
 
 ## What this teaches
 
@@ -77,13 +82,18 @@ same raw-text round-trip verification.
 
 ## Machine-readable output
 
-Add `--json` to `build`, `inspect`, or `timeline` when another program will consume the output:
+With 0.1.0, `build --output ... --json` can print a saved-path line before its JSON.
+Save first, then use a separate command for machine-readable stdout.
 
 ```bash
+docchrono build data --strict --output output/vendor.case.json
+docchrono inspect output/vendor.case.json --json
 docchrono timeline output/vendor.case.json --json
 ```
 
-Each timeline record includes its supporting source filenames.
+Parse each JSON command separately. Each timeline record includes source filenames.
+The historical `Email Sent` title comes from address headers. Check message transport
+independently before inferring delivery or receipt.
 
 ## Verify it
 
@@ -100,7 +110,8 @@ See [`expected_output.txt`](expected_output.txt) for a captured run against `doc
 
 ## Scope
 
-The example shows deterministic extraction and inspectable evidence. A production due-diligence process should still review low-confidence or ambiguous findings rather than treating extracted records as legal conclusions.
+Check names, dates and passages against the original documents. The example cannot
+determine whether a vendor approval met a contractual requirement.
 
 ## License
 
